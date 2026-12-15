@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kick smash · Padel Studio</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102f36;background:#f8faf6;font:16px/1.45 Arial,sans-serif;--ink:#102f36;--lime:#d5fa54}
+main{max-width:1640px;margin:auto;padding:0 4vw}header,.row,.views,.zoom,.actions,.transport,.brand{display:flex;align-items:center}header,.row,.transport{justify-content:space-between}
+header{height:76px}.brand{gap:10px;font-size:21px;font-weight:800;letter-spacing:-.9px}.logo{background:#123a3e;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;transform:rotate(-30deg);overflow:hidden}.logo:before{content:'';width:13px;height:48px;border:4px solid var(--lime);border-radius:50%}
+button,select{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 14px;border-radius:30px;font-weight:600;font-size:14px}button:hover,select:hover{background:#d5e8e4}button:disabled{opacity:.3;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #00958a}
+.views{background:#e8eeea;padding:4px;border-radius:30px;gap:2px}.views button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #12353522}
+.stage{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(130deg,#dcefe9,#acdada);height:clamp(470px,calc(100svh - 253px),830px);isolation:isolate}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.lesson{position:absolute;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,#def0e9 0%,#def0e9f2 63%,transparent);pointer-events:none;padding:clamp(24px,3.4vw,62px) 0 0 3vw}
+h1{font-size:clamp(43px,5.2vw,88px);line-height:1;letter-spacing:-.075em;margin:0 0 35px;font-weight:800}
+#number{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:bold;color:#28716f}
+h2{font-size:clamp(24px,2.4vw,37px);letter-spacing:-.05em;line-height:1.1;margin:9px 0 12px}
+p{margin:0;color:#345459;max-width:min(26vw,315px);font-size:clamp(16px,1.3vw,20px)}
+.hint,.zoom,.actions{position:absolute;bottom:22px}.hint{left:3vw;font-size:14px;display:flex;align-items:center;gap:8px}.zoom,.actions{right:22px;background:#ffffffdb;gap:2px;padding:4px;border-radius:30px}.zoom button{font-size:22px;line-height:1;padding:8px;width:38px}.actions{bottom:auto;top:22px;font-size:14px;padding:10px 15px;gap:7px;cursor:pointer}input{accent-color:#176d64}
+.timeline{padding:18px 0 24px}.transport{gap:18px}.controls{display:flex;align-items:center;gap:5px}.controls button{display:grid;place-items:center;width:40px;height:40px;padding:0}.controls #play{width:53px;height:53px;background:var(--ink);color:var(--lime)}.controls #play:hover{background:#225459}
+svg{width:20px;height:20px;fill:currentColor}#seek{flex:1;min-width:50px;cursor:pointer;margin:0;height:24px;appearance:none;background:transparent}
+#seek::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,#176d64 var(--progress),#dce4df var(--progress));border-radius:8px}
+#seek::-webkit-slider-thumb{appearance:none;width:17px;height:17px;background:#176d64;border:3px solid white;box-shadow:0 0 0 1px #176d64;border-radius:50%;margin-top:-6px}
+select{appearance:none;background:#e8eeea;padding:10px 17px}
+.phases{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:14px}.phases button{border-radius:11px;background:#e9efeb;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 5px}
+.phases button:before{content:attr(data-index);font:13px monospace;opacity:.65}.phases button[aria-current=step]{background:var(--ink);color:white}.phases button[aria-current=step]:before{color:var(--lime);opacity:1}.phases button:hover{background:#d2e3db}
+@media(max-width:850px){.phases button:before{display:none}.lesson{width:42%}h1{font-size:40px}}
+@media(max-width:680px){main{padding:0 12px}header{height:auto;flex-wrap:wrap;gap:10px;padding:14px 0 10px}.brand{font-size:18px}.logo{width:27px;height:27px}.views{width:100%;justify-content:space-between}.views button{font-size:13px;padding:8px 5px;flex:auto}
+.stage{height:auto;border-radius:17px;display:flex;flex-direction:column}canvas{height:clamp(280px,44svh,490px);order:2}.lesson{position:static;background:#def0e9;width:100%;padding:16px 16px 7px;min-height:145px}h1{font-size:29px;margin-bottom:12px}h2{font-size:20px;margin:0 8px 4px 0;display:inline-block}#number{float:right;line-height:22px;font-size:10px;letter-spacing:1px}p{font-size:15px;max-width:none}.actions{top:12px;right:12px;font-size:12px;padding:7px 10px}.hint{left:12px;bottom:13px;font-size:12px;background:#ffffffce;padding:5px 9px;border-radius:20px}.zoom{bottom:9px;right:10px}.zoom button{width:30px;font-size:18px;padding:6px}.timeline{padding:9px 0 15px}.transport{gap:8px}.controls{gap:0}.controls button{width:32px}.controls #play{width:43px;height:43px}.phases{grid-template-columns:repeat(3,1fr);margin-top:8px;gap:5px}.phases button{font-size:13px;padding:11px 1px}select{padding:8px 11px}}
+
+#clock{position:absolute;bottom:15%;left:3vw;width:clamp(120px,17vh,200px);height:auto;fill:#123a3e;font:600 12px Arial}
+@media(max-height:830px) and (min-width:681px){#clock{width:112px;bottom:12%}h1{margin-bottom:20px}.lesson{padding-top:25px}}
+@media(max-width:680px){#clock{top:165px;left:8px;width:87px}}
+@media(max-width:1050px){.phases button:before{display:none}.phases{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){.phases button{font-size:12px}.phases button:nth-child(5){overflow-wrap:anywhere}}
+#stage-status{position:absolute;z-index:2;bottom:67px;right:24px;padding:8px 13px;background:#ffffffec;border-radius:10px;font-size:13px;color:#23464d}
+</style></head>
+<body><main>
+<header><div class="brand"><i class="logo"></i>Padel Studio</div>
+<nav class="views" aria-label="Camera"><button data-view="close" aria-pressed="true">Swing</button><button data-view="racket">Racket</button><button data-view="behind">Behind</button><button data-view="side">Side</button><button data-view="court">Full court</button></nav></header>
+<section class="stage">
+<div id="stage-status" role="status">Loading 3D replay…</div>
+<canvas id="court" tabindex="0" aria-label="Rotate with arrow keys or drag. Zoom with plus and minus."></canvas>
+<div class="lesson"><h1>Kick smash</h1><div id="number"></div><h2 id="heading"></h2><p id="description"></p></div>
+<label class="actions"><input id="trail" type="checkbox" checked>Ball path</label>
+<svg id="clock" viewBox="-65 -65 130 145" role="img" aria-label="Hitter’s view of the back of the ball. Brush diagonally from seven to two o’clock.">
+<circle r="62" fill="#ffffffed"/><circle r="40" fill="#dbf75c"/>
+<path d="M-32 -24 Q-10 0 -32 24 M32 -24 Q10 0 32 24" stroke="white" fill="none" stroke-width="2"/>
+<g id="hours" text-anchor="middle" dominant-baseline="central"></g>
+<path d="M-20 34.64 L30 -15.36" stroke="#dc4a12" stroke-width="5" stroke-linecap="round"/>
+<path d="M34.64 -20 L19 -16 L31 -4 Z" fill="#dc4a12"/>
+<text y="76" text-anchor="middle">Hitter’s view</text></svg>
+<div class="hint"><svg viewBox="0 0 24 24" fill="none" style="fill:none;stroke:currentColor;stroke-width:1.6"><ellipse cx="12" cy="12" rx="10" ry="5"/><ellipse cx="12" cy="12" rx="5" ry="10"/></svg>Drag to rotate</div>
+<div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset" aria-label="Reset camera">↺</button></div>
+</section>
+<section class="timeline" aria-label="Slow motion replay"><div class="transport">
+<div class="controls"><button id="prev" aria-label="Previous phase" disabled><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zm14 0L8 12l11 8z"/></svg></button><button id="play" aria-label="Play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button><button id="next" aria-label="Next phase" disabled><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM5 4l11 8-11 8z"/></svg></button></div>
+<input type="range" id="seek" min="0" max="3880" step="1" value="1850" aria-label="Scrub through the kick smash" disabled>
+<select id="speed" aria-label="Playback speed"><option value=".125">0.125×</option><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select></div>
+<div class="phases" id="phases"></div></section></main>
+<script type="module">
+import { makeStudio } from './player.js?revision=kick-flight';
+const $=id=>document.getElementById(id);
+const phases=[
+ ['Read the lob','Start balanced. As soon as you read a deep lob, turn sideways and take your first step back.'],
+ ['Set up','Turn sideways and move under the lob. Track the ball with your free hand.'],
+ ['Load','Bend your knees and let the racket head drop behind you. Keep your hitting elbow up.'],
+ ['Brush up','Right-handed? Brush from 7 to 2 o’clock, up and to your right as you swing forward.'],
+ ['Follow-through','Let the racket carry on to your right. As your chest turns, the racket drops in a relaxed arc. Let it slow naturally.'],
+ ['First bounce','Watch the ball dip across the net and land just short of the far service line.'],
+ ['Back glass','The ball rises into the back glass. Watch how the diagonal angle sends it toward the side fence.'],
+ ['Over the side','The ball clears the three-metre side fence. This finish is called a por tres, or x3.']
+];
+const canvas=$('court');
+const viewPresets={
+  court:{yaw:.58,pitch:.67,target:[0,1.15,0],zoom:1},
+  side:{yaw:Math.PI/2,pitch:.12,target:[-2.61,1.34,-4.40],zoom:1},
+  racket:{yaw:3.72,pitch:.075,target:[-2.33,2.11,-4.17],zoom:1},
+  behind:{yaw:0,pitch:.075,target:[-2.58,1.33,-4.40],zoom:1},
+  close:{yaw:.40,pitch:.16,target:[-2.61,1.33,-4.40],zoom:1}
+};
+let view='close', camera={...viewPresets.close};
+const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
+let studio;
+try {
+  studio=await makeStudio(canvas);
+  $('stage-status').hidden=true;
+} catch(error) {
+  $('stage-status').textContent='The 3D replay could not load. Check the local server and reload.';
+  throw error;
+}
+const {stops,duration}=studio;
+const brushPhase=3, releasePhase=4;
+const contact=stops[brushPhase], release=stops[releasePhase];
+const durationMs=Math.round(duration*1000);
+let time=contact, playing=false, lastFrame=null, animationFrame=0, selected=-1, initial=true;
+$('seek').max=durationMs;
+const atEnd=()=>Math.round(time*1000)>=durationMs;
+
+for(let hour=1;hour<=12;hour++){
+  const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+  const angle=hour*Math.PI/6;
+  label.setAttribute('x',51*Math.sin(angle));
+  label.setAttribute('y',-51*Math.cos(angle));
+  if(hour===7||hour===2)label.setAttribute('fill','#c33b0b');
+  label.textContent=hour;
+  $('hours').append(label);
+}
+
+function draw(){
+  studio.render({time,preset:view,...camera,path:$('trail').checked});
+}
+
+function playIcon(){
+  $('play').setAttribute('aria-label',playing?'Pause':'Play');
+  const path=playing?'M5 4h5v16H5zm9 0h5v16h-5z':'M6 3l15 9-15 9z';
+  $('play').innerHTML='<svg viewBox="0 0 24 24"><path d="'+path+'"/></svg>';
+}
+playIcon();
+$('reset').onclick=()=>{camera={...viewPresets[view]};draw();};
+function update(force=false){
+  const i=time>=contact+.09&&time<release?releasePhase:stops.findLastIndex(t=>t<=time+.00001);
+  $('seek').value=Math.round(time*1000);
+  $('seek').style.setProperty('--progress',time/duration*100+'%');
+  if(i!==selected||force){
+    selected=i;
+    $('clock').style.display=i===brushPhase?'block':'none';
+    $('number').textContent=i===0?'Pre-step':'Phase '+i+' of '+(phases.length-1);
+    $('heading').textContent=phases[i][0];$('description').textContent=phases[i][1];
+    $('seek').setAttribute('aria-valuetext',phases[i][0]);
+    [...$('phases').children].forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
+  }
+  $('prev').disabled=time===0;$('next').disabled=time>=stops.at(-1)-.00001;
+  draw();
+}
+function pause(){playing=false;lastFrame=null;cancelAnimationFrame(animationFrame);playIcon();}
+function jump(t){initial=false;pause();time=clamp(t,0,duration);update();}
+function play(now){
+  if(!playing)return;
+  // The first tick has no elapsed time. Discard gaps when the tab was hidden.
+  const elapsed=lastFrame===null||document.hidden?0:clamp((now-lastFrame)/1000,0,.12);
+  lastFrame=now;
+  time=Math.min(duration,time+elapsed*Number($('speed').value));
+  if(atEnd())time=duration;
+  update();
+  if(atEnd())pause();else animationFrame=requestAnimationFrame(play);
+}
+document.addEventListener('visibilitychange',()=>{lastFrame=null;});
+phases.forEach(([name],i)=>{
+  const button=document.createElement('button');button.textContent=name;button.dataset.index='0'+i;button.onclick=()=>jump(stops[i]);$('phases').append(button);
+});
+$('play').onclick=()=>{
+  if(playing){pause();return;}
+  if(atEnd()||initial){initial=false;time=0;update();}
+  playing=true;playIcon();lastFrame=null;animationFrame=requestAnimationFrame(play);
+};
+$('prev').onclick=()=>jump(stops.findLast(t=>t<time-.00001)??0);
+$('next').onclick=()=>jump(stops.find(t=>t>time+.00001)??duration);
+$('seek').oninput=e=>{
+  const ms=Number(e.target.value);
+  jump(stops.find(t=>Math.round(t*1000)===ms)??ms/1000);
+};
+$('trail').onchange=draw;
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
+  view=button.dataset.view;camera={...viewPresets[view]};
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  draw();
+});
+function zoom(factor){camera.zoom=clamp(camera.zoom*factor,.65,6);draw();}
+$('plus').onclick=()=>zoom(1.17);$('minus').onclick=()=>zoom(1/1.17);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015));},{passive:false});
+function orbit(dx,dy){camera.yaw+=dx*.009;camera.pitch=clamp(camera.pitch+dy*.008,-.15,Math.PI/2-.035);draw();}
+const pointers=new Map();
+canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return;
+  const previous=pointers.get(e.pointerId),next=[e.clientX,e.clientY];
+  if(pointers.size===2){
+    const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];
+    const d=Math.hypot(previous[0]-other[0],previous[1]-other[1]);
+    if(d>0)zoom(Math.hypot(next[0]-other[0],next[1]-other[1])/d);
+  }else if(pointers.size===1)orbit(next[0]-previous[0],next[1]-previous[1]);
+  pointers.set(e.pointerId,next);
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>pointers.delete(e.pointerId));
+canvas.addEventListener('keydown',e=>{
+  const keys={ArrowLeft:()=>orbit(-15,0),ArrowRight:()=>orbit(15,0),ArrowUp:()=>orbit(0,15),ArrowDown:()=>orbit(0,-15),'+':()=>zoom(1.14),'=':()=>zoom(1.14),'-':()=>zoom(1/1.14)};
+  if(keys[e.key]){e.preventDefault();keys[e.key]();}
+});
+new ResizeObserver(draw).observe(canvas);
+update(true);
+$('seek').disabled=false;
+$('play').disabled=false;
+</script>
+</body></html>

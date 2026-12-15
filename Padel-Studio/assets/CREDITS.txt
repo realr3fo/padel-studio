@@ -1,0 +1,7 @@
+Male Athlete Character by Mint (CC0)
+https://mint.gg/free-3d-models/male-athlete-character
+The original Mint-athlete.glb supplies the athlete and embedded textures.
+The Blender master and runtime GLB adapt it with the swing rig and animation.
+
+Three.js r160, including GLTFLoader and BufferGeometryUtils, is distributed
+under the MIT license. See dist/three-LICENSE.txt.
